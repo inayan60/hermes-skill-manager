@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
+import {spawnSync} from 'node:child_process'
 const source = readFileSync(new URL('../desktop/plugin.js', import.meta.url), 'utf8')
+const checked = spawnSync(process.execPath, ['--input-type=module', '--check'], {input: source, encoding: 'utf8'})
+assert.equal(checked.status, 0, checked.stderr)
 const stripped = source.replace(/^import React from 'react'\s*$/m,'')
   .replace(/^import \{ ROUTES_AREA, SIDEBAR_NAV_AREA, PALETTE_AREA, host \} from '@hermes\/plugin-sdk'\s*$/m,'')
   .replace('export default {','const plugin = {')

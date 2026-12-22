@@ -2,6 +2,6 @@
 fastapi==0.165.0
 pydantic==2.14.4
 starlette==1.10.0
-PyYAML==6.0.4
+PyYAML==6.0.5
 pytest==9.2.0
 httpx2==2.15.1
